@@ -12,6 +12,18 @@ Rubriken: **Neu**, **Geändert**, **Behoben**, **Entfernt**, **Sicherheit**, **N
 
 ## [Unreleased]
 
+## [1.9.8] – 2026-12-09
+
+### Sicherheit
+- Drei mitgelieferte Bibliotheken wurden wegen gemeldeter Sicherheitslücken aktualisiert (rack 3.2.9, websocket-driver 0.9.2, image_processing 2.3.1).
+
+### Geändert
+- Automatische Dokumentscans laufen jetzt standardmäßig nachts von 23 bis 5 Uhr (bisher 1 bis 6 Uhr). Ein laufender Scan hält am Ende des Zeitfensters an, merkt sich die Stelle und macht in der nächsten Nacht dort weiter. Erst wenn die ganze Bibliothek durchgesehen ist, beginnt der nächste Durchlauf wieder von vorne. Eine angehaltene Quelle zeigt den Hinweis „pausiert“. „Jetzt scannen“ funktioniert weiterhin jederzeit und läuft ohne Unterbrechung durch.
+- Je Nacht gibt es einen vollständigen Durchlauf pro Dokumentquelle. Die Einstellung „Neu scannen alle … Minuten“ entfällt; ohne Zeitfenster (ein Feld leer) wird stündlich gescannt.
+
+### Hinweise zum Update
+- Installationen mit dem bisherigen Standard-Zeitfenster (1 bis 6 Uhr) werden auf 23 bis 5 Uhr umgestellt. Ein selbst gewähltes Zeitfenster bleibt unverändert (Einstellungen → Dokumentsuche).
+
 ## [1.9.7] – 2026-11-25
 
 ### Hinweise zum Update

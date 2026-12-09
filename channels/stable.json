@@ -2,9 +2,41 @@
   "schema": 1,
   "product": "firmen-ki",
   "channel": "stable",
-  "generated_at": "2026-11-25T10:38:00Z",
-  "latest": "1.9.7",
+  "generated_at": "2026-12-09T10:54:43Z",
+  "latest": "1.9.8",
   "releases": [
+    {
+      "version": "1.9.8",
+      "published_at": "2026-12-09T10:54:43Z",
+      "prerelease": false,
+      "min_from_version": null,
+      "rollback_safe": true,
+      "requires_manual_steps": false,
+      "images": {
+        "app": {
+          "ref": "ghcr.io/lotze1234/firmen-ki:1.9.8",
+          "digest": "sha256:98fe7cf7d67fdf47a5566c9e8297fdeffaade1c18815e3b7c964e6058ce41433",
+          "platforms": [
+            "linux/amd64",
+            "linux/arm64"
+          ]
+        },
+        "sandbox": {
+          "version": "2026.09.0",
+          "ref": "ghcr.io/lotze1234/firmen-ki-sandbox:2026.09.0",
+          "digest": "sha256:8db0dead1d9145410a2631cb8c4f7b1910140c06d30804efb77bc1c9a6b00cd0"
+        },
+        "updater": {
+          "version": "1.0.3",
+          "ref": "ghcr.io/lotze1234/firmen-ki-updater:1.0.3",
+          "digest": "sha256:af1cdd8469e0738891f4af9ffc9762fb106b47470a433539dfc639af1658ebf6"
+        }
+      },
+      "changelog": "### Sicherheit\n- Drei mitgelieferte Bibliotheken wurden wegen gemeldeter Sicherheitslücken aktualisiert (rack 3.2.9, websocket-driver 0.9.2, image_processing 2.3.1).\n\n### Geändert\n- Automatische Dokumentscans laufen jetzt standardmäßig nachts von 23 bis 5 Uhr (bisher 1 bis 6 Uhr). Ein laufender Scan hält am Ende des Zeitfensters an, merkt sich die Stelle und macht in der nächsten Nacht dort weiter. Erst wenn die ganze Bibliothek durchgesehen ist, beginnt der nächste Durchlauf wieder von vorne. Eine angehaltene Quelle zeigt den Hinweis „pausiert“. „Jetzt scannen“ funktioniert weiterhin jederzeit und läuft ohne Unterbrechung durch.\n- Je Nacht gibt es einen vollständigen Durchlauf pro Dokumentquelle. Die Einstellung „Neu scannen alle … Minuten“ entfällt; ohne Zeitfenster (ein Feld leer) wird stündlich gescannt.\n\n### Hinweise zum Update\n- Installationen mit dem bisherigen Standard-Zeitfenster (1 bis 6 Uhr) werden auf 23 bis 5 Uhr umgestellt. Ein selbst gewähltes Zeitfenster bleibt unverändert (Einstellungen → Dokumentsuche).",
+      "notes": {
+        "expected_downtime_seconds": 60
+      }
+    },
     {
       "version": "1.9.7",
       "published_at": "2026-11-25T10:38:00Z",
@@ -289,38 +321,6 @@
         }
       },
       "changelog": "### Geändert\n- Automatische Dokumentscans starten nur noch in einem Zeitfenster, standardmäßig nachts von 1 bis 6 Uhr\n  (*Einstellungen → Dokumentsuche*). Scans fordern viele Embeddings an; lief das Embedding-Modell auf demselben\n  KI-Server wie das Chat-Modell, konnten sie laufende Unterhaltungen abbrechen („Model is unloaded“).\n  „Jetzt scannen“ funktioniert weiterhin jederzeit.",
-      "notes": {
-        "expected_downtime_seconds": 60
-      }
-    },
-    {
-      "version": "1.7.3",
-      "published_at": "2026-10-15T11:24:45Z",
-      "prerelease": false,
-      "min_from_version": null,
-      "rollback_safe": true,
-      "requires_manual_steps": false,
-      "images": {
-        "app": {
-          "ref": "ghcr.io/lotze1234/firmen-ki:1.7.3",
-          "digest": "sha256:9ab6486c008c8af137df3b66c85d7801b4b6a259ae8dc1ec3417a661af5be62a",
-          "platforms": [
-            "linux/amd64",
-            "linux/arm64"
-          ]
-        },
-        "sandbox": {
-          "version": "2026.09.0",
-          "ref": "ghcr.io/lotze1234/firmen-ki-sandbox:2026.09.0",
-          "digest": "sha256:8db0dead1d9145410a2631cb8c4f7b1910140c06d30804efb77bc1c9a6b00cd0"
-        },
-        "updater": {
-          "version": "1.0.2",
-          "ref": "ghcr.io/lotze1234/firmen-ki-updater:1.0.2",
-          "digest": "sha256:c4bdd6ae6918ff8dc57a9cbe7008d602b1df685f6e7bc9ae945e8a103b60f4ec"
-        }
-      },
-      "changelog": "### Behoben\n- Antworten brachen mit „undefined method 'delete_prefix' for nil“ ab, wenn der KI-Server mitten im Stream einen\n  Fehler meldete und dessen Details in einem eigenen Netzwerk-Paket ankamen (häufig nach langen Agenten-Läufen).\n  Jetzt erscheint die eigentliche Meldung des Servers („Der KI-Server hat die Antwort mit einem Fehler\n  abgebrochen: …“), damit klar ist, was schiefging.",
       "notes": {
         "expected_downtime_seconds": 60
       }
