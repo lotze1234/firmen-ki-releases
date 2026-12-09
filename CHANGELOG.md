@@ -12,6 +12,19 @@ Rubriken: **Neu**, **Geändert**, **Behoben**, **Entfernt**, **Sicherheit**, **N
 
 ## [Unreleased]
 
+## [1.9.9] – 2026-12-09
+
+### Neu
+- **Browser-Erweiterung für Chrome und Edge**: Der Assistent liest in einer Seitenleiste die Webseite im aktuellen Tab mit und führt auf Wunsch Eingaben und Klicks aus, zum Beispiel etwas suchen, ein Formular ausfüllen oder Angaben von einer Seite zusammentragen. Die Erweiterung arbeitet nur mit dieser Firmen-KI und dem hier eingestellten KI-Modell zusammen. Administratoren schalten die Funktion unter **Einstellungen → Browser-Erweiterung** ein (Standard: aus) und können dort ein eigenes KI-Modell für die Erweiterung wählen.
+- **Herunterladen und installieren**: Unter dem neuen Menüpunkt **Browser-Erweiterung** laden Benutzer die Erweiterung als ZIP-Datei herunter; die Adresse der Firmen-KI ist darin schon eingetragen. Die Seite führt Schritt für Schritt durch die Installation in Chrome und Edge (Entwicklermodus, entpackten Ordner laden) und durch das Aktualisieren.
+- **Verbinden ohne Abtippen**: Ein Klick auf „Verbinden“ in der Seitenleiste öffnet einen Tab in Firmen-KI; dort gibt der angemeldete Benutzer den Code aus der Seitenleiste ein und bestätigt die Verbindung. Der Code steht nur in der eigenen Seitenleiste – ein zugeschickter Link allein genügt nicht. Verbundene Browser stehen auf der Seite **Browser-Erweiterung** und lassen sich dort oder in der Seitenleiste trennen. Eine Verbindung endet von selbst nach 30 Tagen ohne Nutzung. Ein Passwortwechsel und das Deaktivieren eines Benutzers trennen alle seine Browser.
+- **Rückfragen und Schutz**: Vor dem ersten Zugriff auf eine Website fragt die Erweiterung nach, ebenso vor dem Absenden von Formularen, vor Knöpfen wie Kaufen, Bezahlen oder Löschen und vor Eingaben in Kennwort- und Zahlungsfelder. Kennwörter, Kartennummern und Einmalcodes werden nie aus einer Seite ausgelesen. Die eigene Firmen-KI kann der Assistent im Browser nicht bedienen. Protokolliert werden je Anfrage nur Benutzer, Modell, Dauer und Umfang – keine Seiteninhalte (Aufbewahrung 90 Tage). Die FAQ erklärt Installation, Verbinden und was übertragen wird.
+
+### Hinweise zum Update
+- Die Browser-Erweiterung setzt ein KI-Modell voraus, das Werkzeugaufrufe beherrscht und über eine OpenAI-kompatible Anbindung läuft (OpenAI-kompatibler Server wie LM Studio oder vLLM, OpenAI, Ollama). Ist die Standard-Anbindung eine andere, wählen Sie in den Einstellungen eine passende Anbindung für die Erweiterung.
+- Während der Assistent im Browser arbeitet, wartet jede Anfrage auf die Antwort des KI-Modells. Standardmäßig laufen höchstens zwei solche Anfragen gleichzeitig (je Browser eine); weitere warten kurz. Der Wert lässt sich über `BROWSER_EXTENSION_MAX_CONCURRENT` in der `.env` anpassen.
+- Wird Firmen-KI ohne Verschlüsselung (http) betrieben, sind Seiteninhalte und der Zugang der Erweiterung im Netz mitlesbar; die Erweiterung und die Download-Seite weisen darauf hin.
+
 ## [1.9.8] – 2026-12-09
 
 ### Sicherheit
