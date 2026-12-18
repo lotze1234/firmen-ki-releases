@@ -12,6 +12,11 @@ Rubriken: **Neu**, **Geändert**, **Behoben**, **Entfernt**, **Sicherheit**, **N
 
 ## [Unreleased]
 
+## [1.9.11] – 2026-12-18
+
+### Geändert
+- **Gesendete Dateien erscheinen im Chatverlauf als Karte**: Wenn Sie eine Nachricht mit Anhang senden, steht die Datei (Symbol, Name, Format) wie in anderen Chat-Programmen oberhalb Ihrer Nachricht und bleibt dort sichtbar. Aus dem Eingabebereich verschwindet sie nach dem Senden; dort bleiben nur Dateien, die Sie angehängt, aber noch nicht gesendet haben und mit dem X wieder entfernen können. Der Assistent greift weiterhin auch auf früher gesendete Dateien der Unterhaltung zu.
+
 ## [1.9.10] – 2026-12-18
 
 ### Geändert
