@@ -12,6 +12,18 @@ Rubriken: **Neu**, **Geändert**, **Behoben**, **Entfernt**, **Sicherheit**, **N
 
 ## [Unreleased]
 
+## [1.9.12] – 2026-12-18
+
+### Geändert
+- **Aktivitäten stehen jetzt im Chatverlauf, direkt unter Ihrer Nachricht**: Während der Assistent arbeitet, öffnet sich dort ein Block mit der laufenden Zeit und den einzelnen Schritten in verständlichen Worten („Datei wird gelesen · input/a.txt“) samt Fortschrittssymbol. Nach der Antwort klappt der Block ein („Gearbeitet 1:04 · 6 Schritte“, bei Fehler oder Stopp entsprechend) und lässt sich jederzeit wieder öffnen. Er bleibt auch nach dem Neuladen und in älteren Unterhaltungen erhalten. Gedanken, gelbe Werkzeugzeilen, „Ergebnis von …“-Karten und die graue Zeitzeile unter den Antworten entfallen; die Zeiten stehen am Ende des Blocks, Ergebnisdateien bleiben als Karten sichtbar. Das Aktivitätsfenster über dem Eingabefeld entfällt (der Stopp-Knopf bleibt im Eingabefeld).
+- **Technische Details nur noch für Administratoren und Technik-Administratoren**: Code, Rohergebnisse, Argumente, technische Fehlertexte der Werkzeuge und Gedanken des Modells können nur diese beiden Rollen in einem Schritt unter „Details“ aufklappen; das gilt jetzt auch für die Ablaufseite von Workflows. Die Rolle Benutzer sieht weiterhin jeden Schritt in verständlichen Worten, bei einem Fehler aber nur „nicht möglich“ oder „fehlgeschlagen“, ohne Rohfehler, Code, Ausgabe oder Argumente; diese Daten werden an Benutzer gar nicht erst ausgeliefert. Kurze Hinweise des Assistenten vor einem Werkzeug („Ich lese zuerst die Datei …“) erscheinen als eigener Schritt, sind für alle Rollen vollständig lesbar und stehen live wie nach dem Neuladen an derselben Stelle.
+
+### Behoben
+- **Zweite Nachricht während eines Werkzeuglaufs**: In seltenen Fällen ließ sich eine weitere Nachricht senden, während noch ein Werkzeug arbeitete. Das Eingabefeld bleibt jetzt gesperrt, bis der Lauf beendet ist. Bricht ein Lauf mitten in einem Werkzeug ab (z. B. durch einen Neustart), gibt „Stopp“ die Unterhaltung nach 2 Minuten wieder frei.
+
+### Sicherheit
+- **Bibliothek aktualisiert**: `crass` 1.0.10 wegen gemeldeter Sicherheitshinweise (GHSA-cpc4-vxpc-8mf7, GHSA-r354-rvfx-wqvc: Umgehung der CSS-Bereinigung).
+
 ## [1.9.11] – 2026-12-18
 
 ### Geändert
