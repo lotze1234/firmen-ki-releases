@@ -12,6 +12,19 @@ Rubriken: **Neu**, **Geändert**, **Behoben**, **Entfernt**, **Sicherheit**, **N
 
 ## [Unreleased]
 
+## [1.9.10] – 2026-12-18
+
+### Geändert
+- **Layout-Formatierung folgt der Vorlage genauer**: Tabellen übernehmen Position, Breite und Zelleinzug je Tabelle aus der Vorlage. Eine Überschrift ohne Inhalt, die direkt hinter ihrer Tabelle steht, stellt das Programm selbst davor, und Deckblattzeilen werden wie in der Vorlage zusammengeführt. Der Assistent nennt beides in der Antwort und fragt dafür nicht mehr nach; mit der Option `--no-autofix` unterbleibt die automatische Umstellung. Weitere Korrekturvorschläge werden weiterhin nur nach Ihrer Bestätigung angewendet. Zentrierter Zelltext der Vorlage wird zentriert übernommen, und Titel und Einträge des Inhaltsverzeichnisses stehen wie in der Vorlage; die Verzeichnisformate liegen in den Word-Formatvorlagen, sodass „Felder aktualisieren“ in Word nichts verschiebt. Die Hinweise zu Umstellung und zusammengeführten Deckblattzeilen erscheinen immer in der Ausgabe, auch bei vielen Warnungen.
+- **Englische Anfrage „Put … into the layout of …“** startet jetzt ebenfalls den Agenten **layout-formatter**.
+- **Inhaltsverzeichnis in Word bleibt beim Aktualisieren stehen**: Einzug und Füllzeichen des Verzeichnisses liegen jetzt in den eingebauten Word-Formatvorlagen. Die erzeugte Word-Datei unterscheidet sich dadurch in den Formatvorlagen des Verzeichnisses von Dateien früherer Versionen; das sichtbare Ergebnis im PDF bleibt gleich.
+
+### Behoben
+- **Keine doppelten Ergebnisdateien mehr**: Lieferten ein Unter-Agent und danach der Assistent dieselbe Datei aus, stand sie zweimal in der Ergebnisleiste. Eine unveränderte Datei erscheint nur noch einmal; eine neu erzeugte Fassung gleichen Namens wird weiterhin als eigener Eintrag angezeigt.
+
+### Sicherheit
+- **Bibliothek aktualisiert**: `addressable` 2.10.0 wegen gemeldeter Sicherheitshinweise (unter anderem CVE-2026-141538 und CVE-2026-141539). Die Bibliothek wird nur von den Oberflächentests verwendet.
+
 ## [1.9.9] – 2026-12-09
 
 ### Neu
