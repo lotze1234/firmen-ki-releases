@@ -2,9 +2,41 @@
   "schema": 1,
   "product": "firmen-ki",
   "channel": "beta",
-  "generated_at": "2026-12-18T14:49:07Z",
-  "latest": "1.9.12",
+  "generated_at": "2026-12-21T19:51:24Z",
+  "latest": "1.9.13",
   "releases": [
+    {
+      "version": "1.9.13",
+      "published_at": "2026-12-21T19:51:24Z",
+      "prerelease": false,
+      "min_from_version": null,
+      "rollback_safe": true,
+      "requires_manual_steps": false,
+      "images": {
+        "app": {
+          "ref": "ghcr.io/lotze1234/firmen-ki:1.9.13",
+          "digest": "sha256:cf68e5e418cb3173107458454554331540ff515402393e8e819d38e65a6491c8",
+          "platforms": [
+            "linux/amd64",
+            "linux/arm64"
+          ]
+        },
+        "sandbox": {
+          "version": "2026.09.0",
+          "ref": "ghcr.io/lotze1234/firmen-ki-sandbox:2026.09.0",
+          "digest": "sha256:8db0dead1d9145410a2631cb8c4f7b1910140c06d30804efb77bc1c9a6b00cd0"
+        },
+        "updater": {
+          "version": "1.0.3",
+          "ref": "ghcr.io/lotze1234/firmen-ki-updater:1.0.3",
+          "digest": "sha256:af1cdd8469e0738891f4af9ffc9762fb106b47470a433539dfc639af1658ebf6"
+        }
+      },
+      "changelog": "### Neu\n- **Unterhaltungen direkt in der Seitenleiste löschen**: Beim Überfahren einer Unterhaltung erscheint rechts ein **×**. Nach einer Rückfrage wird die Unterhaltung samt Dateien und Ergebnissen gelöscht; Sie bleiben dabei auf der Seite, auf der Sie gerade sind.\n\n### Sicherheit\n- Zwei mitgelieferte Bibliotheken wurden wegen bekannt gewordener Schwachstellen aktualisiert: die Markdown-Darstellung (ein tief verschachtelter Text konnte den Dienst zum Absturz bringen) und der Texteditor von Rails (in Firmen-KI nicht verwendet).",
+      "notes": {
+        "expected_downtime_seconds": 60
+      }
+    },
     {
       "version": "1.9.12",
       "published_at": "2026-12-18T14:49:07Z",
@@ -289,38 +321,6 @@
         }
       },
       "changelog": "### Geändert\n- **Glossar-Prüfung: Zuordnung über das Kunden-Wiki**: Tragen Sie beim Kunden im Kunden-Wiki einen Fakt **Glossar** mit dem Dateinamen seines Glossars ein (zum Beispiel „Glossar Muster AG.xlsx“). Der Agent glossary-checker schaut bei einer Prüfung zuerst dort nach und holt genau diese Datei aus der Dokumentbibliothek; ist sie nicht auffindbar, meldet er das und weicht nicht auf ein anderes Glossar aus. Ohne Eintrag im Wiki gilt wie bisher die Suche über den Dateinamen. Benutzer brauchen dafür den Zugriff auf das Kunden-Wiki. Die FAQ erklärt es.",
-      "notes": {
-        "expected_downtime_seconds": 60
-      }
-    },
-    {
-      "version": "1.9.2",
-      "published_at": "2026-11-19T10:02:06Z",
-      "prerelease": false,
-      "min_from_version": null,
-      "rollback_safe": true,
-      "requires_manual_steps": false,
-      "images": {
-        "app": {
-          "ref": "ghcr.io/lotze1234/firmen-ki:1.9.2",
-          "digest": "sha256:ea8955931207a07b89b9788a7615e4fff4700c55b62f3c5e98fad28715f08999",
-          "platforms": [
-            "linux/amd64",
-            "linux/arm64"
-          ]
-        },
-        "sandbox": {
-          "version": "2026.09.0",
-          "ref": "ghcr.io/lotze1234/firmen-ki-sandbox:2026.09.0",
-          "digest": "sha256:8db0dead1d9145410a2631cb8c4f7b1910140c06d30804efb77bc1c9a6b00cd0"
-        },
-        "updater": {
-          "version": "1.0.3",
-          "ref": "ghcr.io/lotze1234/firmen-ki-updater:1.0.3",
-          "digest": "sha256:af1cdd8469e0738891f4af9ffc9762fb106b47470a433539dfc639af1658ebf6"
-        }
-      },
-      "changelog": "### Neu\n- **Zwei neue Videoanleitungen zu den Glossaren**: „Übersetzung gegen das Glossar eines Kunden prüfen“ (im Abschnitt Agenten der Hilfe, auch über den Hilfe-Knopf im Chat; zeigt auch, wie dieselbe Prüfung auf einem anderen KI-Modell läuft) und „Glossare je Kunde einrichten“ (nur für Administratoren, im Abschnitt Daten der Hilfe und über den Hilfe-Knopf bei den Dokumenten). Beide mit Beispieldaten in Deutsch, Englisch und Französisch.\n- **Originaldateien aus der Dokumentbibliothek**: Der Assistent und Agenten mit Zugriff auf die Dokumentbibliothek können jetzt die Originaldatei eines Dokuments (zum Beispiel eine Excel-Tabelle) in das Arbeitsverzeichnis der Unterhaltung holen und dort auswerten (Werkzeug `fetch_document`). Das geht nur für Dokumentquellen, die dem Benutzer freigegeben sind, nur lesend und bis 25 MB. Die Datei wird dem Nutzer nicht als Download angeboten. Passen mehrere Dateien zur Anfrage, fragt der Assistent nach, statt zu raten. Weil der Inhalt aus Dokumenten stammt, fragt der Assistent danach bei Schritten mit Außenwirkung (zum Beispiel E-Mail senden) nach. Agenten ohne eigene Werkzeugauswahl erhalten das Werkzeug automatisch; bei Agenten mit eigener Auswahl ergänzen Administratoren es im Agenten-Formular. Suchbegriffe müssen als ganze Wörter im Dateipfad stehen, mit `*` am Ende genügt der Wortanfang (z. B. `gloss*`).\n\n### Geändert\n- **Modellauswahl im Chat gilt auch für beauftragte Agenten**: Wählen Sie im Chat ausdrücklich ein KI-Modell, nutzen auch die Agenten, die der Assistent in dieser Unterhaltung beauftragt, dieses Modell. Bei „Standard“ bleibt es beim Modell des Agenten (sonst dem Standard-Modell); Workflows ändern sich nicht. Das gilt auch für geplante Aufgaben mit eigener Modellwahl, die Agenten beauftragen. Die gleichzeitige Ausführung mehrerer Agenten zählt die Auslastung jetzt für das tatsächlich genutzte Modell.\n- **Standard-Agent „document-sorter“ reagiert genauer**: Englische Sätze wie „check the translation file against the glossary document“ lösen das Sortieren von Dokumenten nicht mehr aus; „file the documents“ funktioniert weiterhin.\n- **Benutzer bearbeiten, Datenzugriff bei Administratoren**: Administratoren haben immer Zugriff auf das Kunden-Wiki, das Benutzerverzeichnis und alle angebundenen Datenquellen. Das Formular zeigt bei ihnen deshalb keine (bisher leeren und gesperrten) Kästchen mehr, sondern nur noch diesen Hinweis – auch auf einer Installation ohne angebundene Datenquellen. Stellen Sie die Rolle im Formular um, wechselt die Anzeige sofort. Machen Sie einen Benutzer zum Administrator, verfallen seine einzelnen Freigaben beim Speichern; nach einer späteren Rückstufung vergeben Sie sie neu.\n\n### Behoben\n- **Betrieb hinter einem Reverse-Proxy mit eigenem Port**: Liegt Firmen-KI außen auf einem eigenen Port (zum Beispiel `https://ki.firma.de:8443`) und reicht der vorgelagerte Proxy den Hostnamen ohne diesen Port weiter, verloren Weiterleitungen bisher den Port und die Live-Anzeige im Chat blieb stehen („Request origin not allowed“ im Protokoll). Firmen-KI ergänzt den Port jetzt selbst, sobald `APP_HOST` die öffentliche Adresse mit Port nennt, und lässt diese Adresse für die Live-Verbindung zu. Die Installationsanleitung hat dazu den neuen Abschnitt „Betrieb hinter einem Reverse-Proxy“, die FAQ einen Eintrag unter „Probleme lösen“.\n- **Eigene Anpassungen in `compose.override.yml` wurden nie geladen**: Der Installer trug die Datei nicht in `COMPOSE_FILE` ein. Neue Installationen laden sie jetzt.\n- **Installer ohne Rückfragen** (`--non-interactive`): brach ab, wenn kein API-Token für den KI-Server gesetzt war, obwohl der Token freiwillig ist. `EMBEDDING_MODEL_ID=` (ausdrücklich leer) schaltet jetzt wie beschrieben die Embeddings ab.\n- Links in Benachrichtigungen (geplante Aufgaben) begannen mit `http://`, wenn `ASSUME_SSL` oder `FORCE_SSL` als `1`, `yes` oder `on` statt `true` gesetzt war.\n\n### Neue Skills\n- **glossary-check** und Agent **glossary-checker**: Prüft übersetzte Tabellen Zeile für Zeile gegen das verbindliche Glossar eines Kunden (Glossar-Datei in einer Dokumentquelle oder mit hochgeladen) und liefert das Ergebnis als Excel. Das Ergebnis stammt aus einem festen Abgleich und ist bei jedem Lauf gleich. Beispiel: „Prüfe diese Übersetzung gegen das Glossar von Kunde Muster“.\n\n### Hinweise zum Update\n- **Bestehende Installationen mit eigenen Einträgen in `compose.override.yml`**: Die Datei wird erst geladen, nachdem `sudo /opt/firmen-ki/bin/install.sh` einmal erneut ausgeführt wurde (ergänzt `COMPOSE_FILE` in `.env`, alles andere bleibt) und die Dienste mit `bin/firmenki up` neu gestartet sind. Prüfen Sie vorher, ob in der Datei nur steht, was wirklich gelten soll – bisher blieb ihr Inhalt wirkungslos. Der Installer zeigt die Einträge an und fragt nach, bevor er die Dienste damit startet.",
       "notes": {
         "expected_downtime_seconds": 60
       }

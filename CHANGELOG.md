@@ -12,6 +12,14 @@ Rubriken: **Neu**, **Geändert**, **Behoben**, **Entfernt**, **Sicherheit**, **N
 
 ## [Unreleased]
 
+## [1.9.13] – 2026-12-21
+
+### Neu
+- **Unterhaltungen direkt in der Seitenleiste löschen**: Beim Überfahren einer Unterhaltung erscheint rechts ein **×**. Nach einer Rückfrage wird die Unterhaltung samt Dateien und Ergebnissen gelöscht; Sie bleiben dabei auf der Seite, auf der Sie gerade sind.
+
+### Sicherheit
+- Zwei mitgelieferte Bibliotheken wurden wegen bekannt gewordener Schwachstellen aktualisiert: die Markdown-Darstellung (ein tief verschachtelter Text konnte den Dienst zum Absturz bringen) und der Texteditor von Rails (in Firmen-KI nicht verwendet).
+
 ## [1.9.12] – 2026-12-18
 
 ### Geändert
