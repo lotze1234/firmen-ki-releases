@@ -2,9 +2,41 @@
   "schema": 1,
   "product": "firmen-ki",
   "channel": "stable",
-  "generated_at": "2026-12-21T19:51:24Z",
-  "latest": "1.9.13",
+  "generated_at": "2026-12-26T12:17:57Z",
+  "latest": "1.9.15",
   "releases": [
+    {
+      "version": "1.9.15",
+      "published_at": "2026-12-26T12:17:57Z",
+      "prerelease": false,
+      "min_from_version": null,
+      "rollback_safe": true,
+      "requires_manual_steps": false,
+      "images": {
+        "app": {
+          "ref": "ghcr.io/lotze1234/firmen-ki:1.9.15",
+          "digest": "sha256:a2cbc796c767de54601fec90cf4849bdc426c38a63cce2d8b076e4c53067df50",
+          "platforms": [
+            "linux/amd64",
+            "linux/arm64"
+          ]
+        },
+        "sandbox": {
+          "version": "2026.09.0",
+          "ref": "ghcr.io/lotze1234/firmen-ki-sandbox:2026.09.0",
+          "digest": "sha256:8db0dead1d9145410a2631cb8c4f7b1910140c06d30804efb77bc1c9a6b00cd0"
+        },
+        "updater": {
+          "version": "1.0.3",
+          "ref": "ghcr.io/lotze1234/firmen-ki-updater:1.0.3",
+          "digest": "sha256:af1cdd8469e0738891f4af9ffc9762fb106b47470a433539dfc639af1658ebf6"
+        }
+      },
+      "changelog": "### Behoben\n- **Rückfragen auf dem Handy**: Bricht das feste Knopfband einer Rückfrage in zwei Zeilen um (schmale Bildschirme, breitere Schrift), verdeckte es beim Hineinrollen den unteren Rand des Prüf-Hinweises um einige Pixel. Der freie Abstand richtet sich jetzt nach der tatsächlichen Höhe des Knopfbands.\n\n### Hinweise zum Update\n- Version 1.9.14 wurde nicht als Image veröffentlicht (ein Systemtest schlug nur im Release-Lauf fehl). 1.9.15 enthält alle Änderungen von 1.9.14 unverändert; es gelten die dort genannten Hinweise zum Update.",
+      "notes": {
+        "expected_downtime_seconds": 60
+      }
+    },
     {
       "version": "1.9.13",
       "published_at": "2026-12-21T19:51:24Z",
@@ -289,38 +321,6 @@
         }
       },
       "changelog": "### Neu\n- **Dokumente im Layout einer Vorlage**: Hängen Sie einen Rohtext (Word) und eine Layout-Vorlage (PDF) an oder nennen Sie den Kunden, dessen Layout im Kunden-Wiki hinterlegt ist (Fakt **Layout**). Der neue Agent **layout-formatter** liefert das fertige Dokument als Word und als PDF mit Deckblatt, Inhaltsverzeichnis samt Seitenzahlen, Überschriften, Definitionen, Aufzählungen, Tabellen und Fußzeile. Das Layout setzt ein festes Programm um, nicht das KI-Modell: gleiche Dateien ergeben immer dasselbe Ergebnis, der Text wird nicht verändert, und was das Programm nicht sicher erkennt oder nicht abbilden kann, wird gemeldet statt still geändert. „Richte das Layout für Kunde X ein“ erzeugt aus einer PDF-Vorlage ein geprüftes Layout-Profil mit Vorschau. Die FAQ erklärt es.\n- **Dateien direkt in die Dokumentbibliothek hochladen**: Neben Ordnern, Netzlaufwerken und SharePoint gibt es die Quellenart **Hochgeladene Dateien**. Administratoren und Technik-Administratoren laden dort über **Dateien hochladen** mehrere Dateien auf einmal hoch, wahlweise in einen Unterordner; erlaubt sind die Dateitypen der Quelle bis 100 MB je Datei. Die Dateien werden sofort indexiert. Wird eine Datei mit gleichem Namen im selben Ordner erneut hochgeladen, ersetzt sie die bisherige; die alte Fassung bleibt als Version herunterladbar, durchsucht wird nur die aktuelle. Ein Scan entfernt hochgeladene Dateien nie, gelöscht wird nur ausdrücklich. Die FAQ erklärt es.\n- **Unterlagen im Kunden-Wiki**: Beim Kunden im Kunden-Wiki teilen Sie im neuen Abschnitt **Unterlagen** einzelne Dokumente, Ordner oder ganze Quellen der Dokumentbibliothek zu, jeweils mit einer kurzen Beschreibung für die KI (zum Beispiel „Glossar“ oder „Layout“), oder laden Dateien direkt beim Kunden hoch. Sie landen in der gemeinsamen Quelle „Kundenunterlagen“ mit einem Ordner je Kunde; ein vertraulicher Kunde erhält eine eigene Quelle ohne Freigaben. Die Quelle legt ein Administrator beim ersten Hochladen an, andere Benutzer brauchen ihre Freigabe unter **Benutzer → Datenzugriff**. Zugeteilte Unterlagen sieht nur, wer den Kunden im Wiki sieht und die Quelle nutzen darf. Die FAQ erklärt es.\n- **Die KI kennt die Unterlagen eines Kunden**: Nennt eine Nachricht einen Kunden aus dem Kunden-Wiki als ganzes Wort, erhält der Assistent (auch beauftragte Agenten) die zugeteilten Unterlagen dieses Kunden mit ihren Beschreibungen (höchstens 3 Kunden und 10 Einträge je Kunde) und holt eine Datei damit gezielt aus der Bibliothek. Suche und Lesen im Kunden-Wiki liefern die Unterlagen ebenfalls mit. Weil die Beschreibungen von Benutzern stammen, fragt der Assistent in solchen Unterhaltungen vor Schritten mit Wirkung (zum Beispiel E-Mail senden, ins Wiki schreiben) nach Bestätigung.\n\n### Geändert\n- **Glossar-Prüfung und Layout nutzen zuerst die Unterlagen des Kunden**: Die Agenten **glossary-checker** und **layout-formatter** nehmen zuerst die Unterlage, die dem Kunden im Kunden-Wiki mit der Beschreibung „Glossar“ bzw. „Layout“ zugeteilt ist. Ein Fakt **Glossar** bzw. **Layout** beim Kunden funktioniert weiter, wenn keine passende Zuteilung besteht; ohne beides gilt beim Glossar wie bisher die Suche über den Dateinamen. Die Antwort nennt, woher die Zuordnung stammt. Die FAQ zu Glossaren und Layout ist entsprechend überarbeitet.\n\n### Neue Skills\n- **document-layout** und Agent **layout-formatter** (Layout einer Vorlage auf einen Rohtext anwenden, Ergebnis als Word und PDF).\n\n### Sicherheit\n- Ruby 3.4.13 statt 3.4.9 (schließt eine kritische Lücke in Ruby, CVE-2026-132825).\n- Die automatische Zuordnung von Anfragen zu Agenten bricht die Prüfung eines Auslösemusters nach kurzer Zeit ab; ein ungünstiges Muster in einem eigenen Agenten kann die Antworten damit nicht mehr verzögern.\n\n### Hinweise zum Update\n- **Ordner `storage` sichern**: Hochgeladene Dateien (Dokumentbibliothek, Kunden-Wiki und ihre Versionen) liegen im Ordner `storage` der Installation, nicht in der Datenbank. `bin/firmenki backup` sichert sie nicht mit; nehmen Sie `storage` (wie schon `workspaces`) in Ihre Dateisicherung auf.\n- **Angepasste Agenten glossary-checker und layout-formatter**: Hat Ihre Firma einen dieser Agenten angepasst, überschreibt das Update die Firmen-Kopie nicht; sie nutzt die zugeteilten Unterlagen dann nicht. Übernehmen Sie die neuen Schritte bei Bedarf selbst oder setzen Sie den Agenten unter **Agenten verwalten** auf den Standard zurück.\n- Das Update ergänzt die Datenbank nur um neue Tabellen (Zuteilungen und Versionen) und zwei neue Spalten; bestehende Daten bleiben unverändert.",
-      "notes": {
-        "expected_downtime_seconds": 60
-      }
-    },
-    {
-      "version": "1.9.3",
-      "published_at": "2026-11-19T16:18:22Z",
-      "prerelease": false,
-      "min_from_version": null,
-      "rollback_safe": true,
-      "requires_manual_steps": false,
-      "images": {
-        "app": {
-          "ref": "ghcr.io/lotze1234/firmen-ki:1.9.3",
-          "digest": "sha256:1dfe853596197cf6cb738a88948c9a90b985d05f6510cbd776c1697b57153cdd",
-          "platforms": [
-            "linux/amd64",
-            "linux/arm64"
-          ]
-        },
-        "sandbox": {
-          "version": "2026.09.0",
-          "ref": "ghcr.io/lotze1234/firmen-ki-sandbox:2026.09.0",
-          "digest": "sha256:8db0dead1d9145410a2631cb8c4f7b1910140c06d30804efb77bc1c9a6b00cd0"
-        },
-        "updater": {
-          "version": "1.0.3",
-          "ref": "ghcr.io/lotze1234/firmen-ki-updater:1.0.3",
-          "digest": "sha256:af1cdd8469e0738891f4af9ffc9762fb106b47470a433539dfc639af1658ebf6"
-        }
-      },
-      "changelog": "### Geändert\n- **Glossar-Prüfung: Zuordnung über das Kunden-Wiki**: Tragen Sie beim Kunden im Kunden-Wiki einen Fakt **Glossar** mit dem Dateinamen seines Glossars ein (zum Beispiel „Glossar Muster AG.xlsx“). Der Agent glossary-checker schaut bei einer Prüfung zuerst dort nach und holt genau diese Datei aus der Dokumentbibliothek; ist sie nicht auffindbar, meldet er das und weicht nicht auf ein anderes Glossar aus. Ohne Eintrag im Wiki gilt wie bisher die Suche über den Dateinamen. Benutzer brauchen dafür den Zugriff auf das Kunden-Wiki. Die FAQ erklärt es.",
       "notes": {
         "expected_downtime_seconds": 60
       }
